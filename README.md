@@ -212,6 +212,18 @@ initThirdPush(): Promise<void>
 
 ---
 
+#### `getInitialNotification()`
+
+```typescript
+getInitialNotification(): Promise<Record<string, any> | null>
+```
+
+获取初始通知信息。当用户通过点击通知打开应用时，可通过此方法获取该通知的详细信息。应在应用启动时调用一次。
+
+**返回值：** 通知信息对象（包含 `title`、`summary`、`ext` 等字段），如果不是通过点击通知打开应用则返回 `null`。
+
+---
+
 #### `getDeviceId()`
 
 ```typescript
@@ -523,6 +535,7 @@ jumpToNotificationSettings(): Promise<void>
 | `onMessage`                         | `MessageEventPayload`             | 收到透传消息         |
 | `onNotificationClickedWithNoAction` | `NotificationEventPayload`        | 点击无动作通知       |
 | `onNotificationRemoved`             | `NotificationRemovedEventPayload` | 通知被移除           |
+| `onLog`                             | `LogEventPayload`                 | 阿里云 SDK 日志输出  |
 
 **`NotificationEventPayload`**
 
@@ -545,10 +558,21 @@ jumpToNotificationSettings(): Promise<void>
 | ----------- | -------- | ------------------- |
 | `messageId` | `string` | 被移除通知的消息 ID |
 
+**`LogEventPayload`**
+
+| 字段       | 类型     | 说明               |
+| ---------- | -------- | ------------------ |
+| `tag`      | `string` | 日志标签           |
+| `msg`      | `string` | 日志内容           |
+| `throwable`| `any`    | 异常信息（如有）   |
+| `flag`     | `number` | 日志标志位         |
+
 ```typescript
 import { useEvent } from "expo";
 
 const onNotification = useEvent(ExpoAliyunPush, "onNotification");
+
+const onLog = useEvent(ExpoAliyunPush, "onLog");
 ```
 
 ## 注意事项
@@ -557,15 +581,9 @@ const onNotification = useEvent(ExpoAliyunPush, "onNotification");
 - 阿里云推送账号中的包名须与应用 `bundleIdentifier` / `package` 一致，否则初始化失败。
 - iOS 生产包请将 `aps-environment` 设为 `production`。
 
-## 已知问题
+## Roadmap
 
-厂商通道配置过程中，华为通道需将 AppGallery Connect 的 `agconnect-services.json` 放入 Android 原生项目 `/app` 目录。可通过 config plugin 的 `extraAndroidThirdPartyPushConfigFiles` 自动复制，例如：
-
-```javascript
-extraAndroidThirdPartyPushConfigFiles: {
-  "assets/agconnect-services.json": "/app",
-},
-```
+- [ ] iOS实时活动和灵动岛功能。
 
 ## 联系我
 

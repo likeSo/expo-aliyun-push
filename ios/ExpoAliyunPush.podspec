@@ -19,7 +19,7 @@ Pod::Spec.new do |s|
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'
-  s.dependency 'AlicloudPush', '~> 2.2.1'
+  s.dependency 'AlicloudPush', '~> 3.2.4'
   s.frameworks = 'UserNotifications'
 
   # Swift/Objective-C compatibility

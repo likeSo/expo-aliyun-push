@@ -1,6 +1,6 @@
 {
   "name": "expo-aliyun-push",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "React Native Expo 阿里云推送插件包。自动挡开发阿里云推送功能。",
   "main": "build/index.js",
   "types": "build/index.d.ts",

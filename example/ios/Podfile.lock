@@ -1,13 +1,17 @@
 PODS:
-  - AlicloudPush (2.2.1)
+  - AlicloudELS (1.0.4)
+  - AlicloudPush (3.2.4):
+    - AlicloudELS (= 1.0.4)
+    - AlicloudUTDID (= 1.6.1.1)
+  - AlicloudUTDID (1.6.1.1)
   - boost (1.84.0)
   - DoubleConversion (1.1.6)
   - EXConstants (17.0.8):
     - ExpoModulesCore
   - Expo (52.0.39):
     - ExpoModulesCore
-  - ExpoAliyunPush (0.1.1):
-    - AlicloudPush (~> 2.2.1)
+  - ExpoAliyunPush (0.5.0):
+    - AlicloudPush (~> 3.2.4)
     - ExpoModulesCore
   - ExpoAsset (11.0.4):
     - ExpoModulesCore
@@ -1628,7 +1632,9 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/aliyun/aliyun-specs.git:
+    - AlicloudELS
     - AlicloudPush
+    - AlicloudUTDID
   https://github.com/CocoaPods/Specs.git:
     - SocketRocket
 
@@ -1778,12 +1784,14 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  AlicloudPush: 2207a8df42f9e186f2fbf80307df3df87e8a6abe
+  AlicloudELS: 775f227430b3477b75cc9dcdf3072a6ecfc9577e
+  AlicloudPush: 902e627305ad8793bbf3acc2eb4e640917bbf078
+  AlicloudUTDID: f0cde02afb754d7d3591d2a21bfe0cae8c89bce5
   boost: 1dca942403ed9342f98334bf4c3621f011aa7946
   DoubleConversion: f16ae600a246532c4020132d54af21d0ddb2a385
   EXConstants: fcfc75800824ac2d5c592b5bc74130bad17b146b
   Expo: dc113fa18a3212dfdab60fc543b052ef4299f8a9
-  ExpoAliyunPush: 21cb4e3a572e60fefd38098c424c50e077b30e2f
+  ExpoAliyunPush: daa11c152401426f5518e926292dfed5abd439fe
   ExpoAsset: 4033893dfb333b444bf45e951351254137b658d5
   ExpoFileSystem: 2d804c73034c0d65eb2a640e0a77627033b69edc
   ExpoFont: f354e926f8feae5e831ec8087f36652b44a0b188

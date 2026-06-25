@@ -9,10 +9,13 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.PermissionChecker
 import anet.channel.util.Utils.context
+import com.alibaba.sdk.android.ams.common.logger.AmsLogger
+import com.alibaba.sdk.android.ams.common.logger.LoggerListener
 import com.alibaba.sdk.android.push.CloudPushService
 import com.alibaba.sdk.android.push.CommonCallback
 import com.alibaba.sdk.android.push.HonorRegister
@@ -30,8 +33,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 class ExpoAliyunPushModule : Module() {
     companion object {
         private var moduleInstance: ExpoAliyunPushModule? = null
-        //        var showNotificationNow = true
-
+        private var initialLaunchingIntentExtras: Bundle? = null
         fun sendEventToJS(eventName: String, params: Map<String, Any?>) {
             moduleInstance?.sendEvent(eventName, params)
         }
@@ -47,7 +49,8 @@ class ExpoAliyunPushModule : Module() {
                 "onNotificationOpened",
                 "onMessage",
                 "onNotificationClickedWithNoAction",
-                "onNotificationRemoved"
+                "onNotificationRemoved",
+                "onLog"
         )
 
         OnCreate {
@@ -55,6 +58,53 @@ class ExpoAliyunPushModule : Module() {
             // 根据阿里云官方文档，SDK初始化必须在Application onCreate中进行
             // https://help.aliyun.com/document_detail/434660.html
             PushServiceFactory.init(appContext.reactContext?.applicationContext)
+            appContext.currentActivity?.intent?.extras.let {
+                initialLaunchingIntentExtras = it
+            }
+        }
+
+        OnStartObserving("onLog") {
+            AmsLogger.addListener(object : LoggerListener {
+                override fun d(
+                    tag: String?,
+                    msg: String?,
+                    throwable: Throwable?,
+                    flag: Int
+                ) {
+                    sendEvent("onLog", mapOf("tag" to tag, "msg" to msg, "throwable" to throwable?.toMap(), "flag" to flag))
+                }
+
+                override fun i(
+                    tag: String?,
+                    msg: String?,
+                    throwable: Throwable?,
+                    flag: Int
+                ) {
+                    sendEvent("onLog", mapOf("tag" to tag, "msg" to msg, "throwable" to throwable?.toMap(), "flag" to flag))
+                }
+
+                override fun w(
+                    tag: String?,
+                    msg: String?,
+                    throwable: Throwable?,
+                    flag: Int
+                ) {
+                    sendEvent("onLog", mapOf("tag" to tag, "msg" to msg, "throwable" to throwable?.toMap(), "flag" to flag))
+                }
+
+                override fun e(
+                    tag: String?,
+                    msg: String?,
+                    throwable: Throwable?,
+                    flag: Int
+                ) {
+                    sendEvent("onLog", mapOf("tag" to tag, "msg" to msg, "throwable" to throwable?.toMap(), "flag" to flag))
+                }
+            })
+        }
+
+        OnStopObserving("onLog") {
+            AmsLogger.clearListeners()
         }
 
         AsyncFunction("initAliyunPush") { promise: Promise ->
@@ -112,6 +162,10 @@ class ExpoAliyunPushModule : Module() {
             HonorRegister.register(application)
             VivoRegister.register(application)
             promise.resolve()
+        }
+
+        AsyncFunction("getInitialNotification") {
+            return@AsyncFunction initialLaunchingIntentExtras?.toMap()
         }
 
         AsyncFunction("setAliyunLogLevel") { level: String ->
@@ -361,6 +415,7 @@ class ExpoAliyunPushModule : Module() {
             val pushService = PushServiceFactory.getCloudPushService()
             val application = appContext.reactContext?.applicationContext as android.app.Application
             pushService.setBadgeNum(application, badge)
+            promise.resolve()
         }
 
         AsyncFunction("getDeviceId") { promise: Promise ->
