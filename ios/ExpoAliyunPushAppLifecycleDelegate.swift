@@ -9,32 +9,34 @@ import ExpoModulesCore
 import CloudPushSDK
 
 
-public class AppLifecycleDelegate: ExpoAppDelegateSubscriber {
+public class ExpoAliyunPushAppLifecycleDelegate: ExpoAppDelegateSubscriber {
     
     public func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-        CloudPushSDK.sendNotificationAck(launchOptions)
+        if let launchOptions = launchOptions {
+            CloudPushSDK.sendNotificationAck(launchOptions)
+        }
         if let userInfo = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
-            ExpoAliyunPushModule.moduleInstance?.sendEvent("onNotificationOpened", ["ext": userInfo])
+            ExpoAliyunPushModule.initialLaunchingNotification = userInfo
         }
         return true
     }
 
     public func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         CloudPushSDK.registerDevice(deviceToken) { result in
-            if result?.success == true {
+            if result.success == true {
                 // 没有结果就是最好的结果
             } else {
-#if DEBUG
-                print("iOS上报阿里云设备号失败，原因是：\(String(describing: result?.description))")
-#endif
+                if ExpoAliyunPushModule.logsEnabled {
+                    ExpoAliyunPushModule.moduleInstance?.sendEvent("onLog", ["tag": "REGISTER_PUSH_DEVICE", "msg": result.error?.localizedDescription])
+                }
             }
         }
     }
     
     public func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-#if DEBUG
-        print("iOS注册APNs服务失败，原因是：\(String(describing: error))")
-#endif
+        if ExpoAliyunPushModule.logsEnabled {
+            ExpoAliyunPushModule.moduleInstance?.sendEvent("onLog", ["tag": "REGISTER_REMOTE_NOTIFICATION", "msg": error.localizedDescription])
+        }
     }
     
     public func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
@@ -43,4 +45,6 @@ public class AppLifecycleDelegate: ExpoAppDelegateSubscriber {
         ExpoAliyunPushModule.moduleInstance?.sendEvent("onNotificationOpened", ["ext": userInfo])
         completionHandler(.noData)
     }
+    
+    
 }

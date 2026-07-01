@@ -1,31 +1,31 @@
 import { registerWebModule, NativeModule } from 'expo';
 
-import { AliyunPushLogLevel, AliyunTagTarget, AndroidNotificationChannel, ExpoAliyunPushModuleEvents, IOSNotificationForegroundOptions } from './ExpoAliyunPush.types';
+import type { AliyunPushLogLevel, AliyunTagTarget, AndroidNotificationChannel, ExpoAliyunPushModuleEvents, IOSNotificationForegroundOptions } from './ExpoAliyunPush.types';
 
 class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
   /**
    * 初始化阿里云推送。
    */
   initAliyunPush(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      resolve();
-    });
+    return Promise.resolve();
   }
   /**
    * 初始化三方推送。安卓平台需要调用。
    */
   initThirdPush(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      resolve();
-    });
+    return Promise.resolve();
+  }
+  /**
+   * 获取初始通知。当用户通过点击某通知打开应用时，可以通过此方法获取该通知的详细信息。
+   */
+  getInitialNotification(): Promise<Record<string, any> | null> {
+    return Promise.resolve(null);
   }
   /**
    * 初始化成功后，获取设备号。
    */
   getDeviceId(): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
 
   /**
@@ -33,9 +33,7 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
    * @param logLevel 日志级别。
    */
   setAliyunLogLevel(logLevel: AliyunPushLogLevel): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
 
   /**
@@ -45,9 +43,7 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
   createAndroidNotificationChannel(
     channelInfo: AndroidNotificationChannel
   ): Promise<void> {
-    return new Promise((resolve, reject) => {
-      resolve();
-    });
+    return Promise.resolve();
   }
 
   /**
@@ -55,34 +51,26 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
    * @param account 账号。
    */
   bindAccount(account: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 解绑账号。
    */
   unbindAccount(): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 绑定设备。
    * @param deviceId 设备号。
    */
   bindPhoneNumber(phoneNumber: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 解绑设备。
    */
   unbindPhoneNumber(): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 为目标设备绑定别名和标签。
@@ -95,9 +83,7 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
     tags: string[],
     alias: string | undefined | null
   ): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 为目标设备解绑别名和标签。
@@ -110,36 +96,28 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
     tags: string[],
     alias: string | undefined | null
   ): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 查询当前设备已绑定的标签。
    * @param target 目标设备类型。
    */
   listTags(target: AliyunTagTarget): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 为当前设备添加别名。
    * @param alias 别名。
    */
   addAlias(alias: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 为当前设备移除别名。
    * @param alias 别名。
    */
   removeAlias(alias: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 查询当前设备已绑定的别名。
@@ -154,9 +132,7 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
    * @param number 角标数量。
    */
   setBadgeNumber(number: number): Promise<string> {
-    return new Promise((resolve, reject) => {
-      resolve('');
-    });
+    return Promise.resolve('');
   }
   /**
    * 当iOS在前台收到推送通知的时候，设置通知显示选项。
@@ -165,25 +141,19 @@ class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEvents> {
   setIOSForegroundNotificationOptions(
     options: IOSNotificationForegroundOptions[]
   ): Promise<void> {
-    return new Promise((resolve, reject) => {
-      resolve();
-    });
+    return Promise.resolve();
   }
   /**
    * 获取推送通知权限。
    */
   getNotificationPermissionStatus(): Promise<NotificationPermission> {
-    return new Promise((resolve, reject) => {
-      resolve('granted');
-    });
+    return Promise.resolve('granted');
   }
   /**
    * 跳转到系统推送通知设置页面。
    */
   jumpToNotificationSettings(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      resolve();
-    });
+    return Promise.resolve();
   }
 }
 

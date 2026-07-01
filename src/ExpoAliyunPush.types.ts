@@ -7,8 +7,15 @@ export type ExpoAliyunPushModuleEvents = {
   onMessage: (params: MessageEventPayload) => void;
   onNotificationClickedWithNoAction: (params: NotificationEventPayload) => void;
   onNotificationRemoved: (params: NotificationRemovedEventPayload) => void;
-
+  onLog: (params: LogEventPayload) => void;
 };
+
+export type LogEventPayload = {
+  tag?: string | null;
+  msg?: string | null;
+  throwable?: any | null;
+  flag?: number | null;
+}
 
 export type NotificationEventPayload = {
   title?: string;

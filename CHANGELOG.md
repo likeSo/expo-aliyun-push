@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.6.0 - 2026-06-25
+
+### 🎉 New features
+
+- 新增 `getInitialNotification()` API，支持获取用户通过点击通知打开应用时的初始通知信息。
+- 新增 `onLog` 事件，支持监听阿里云推送 SDK 的日志输出（debug/info/warn/error），便于调试。
+
+### 💡 Others
+
+- 新增 `ExpoAliyunPushHelper.kt` 工具类，优化 Android 代码结构。
+- 重命名 iOS `AppLifecycleDelegate.swift` 为 `ExpoAliyunPushAppLifecycleDelegate.swift`。避免与其他插件冲突。
+- 移除未使用的 `ExpoAliyunPushView.swift` 文件。
+- 优化 Web 端 API 实现，使用简洁的 `Promise.resolve()` 语法。
+
 ## 0.5.0 - 2025-06-16
 
 - 新增荣耀的 MavenRepo #3 by [@Beelkic](https://github.com/Beelkic)

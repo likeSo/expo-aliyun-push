@@ -1,6 +1,6 @@
 import { NativeModule, requireNativeModule } from "expo";
 
-import {
+import type {
   AliyunPushLogLevel,
   AliyunTagTarget,
   AndroidNotificationChannel,
@@ -17,6 +17,10 @@ declare class ExpoAliyunPushModule extends NativeModule<ExpoAliyunPushModuleEven
    * 初始化三方推送。安卓平台需要调用。
    */
   initThirdPush(): Promise<void>;
+  /**
+   * 获取初始通知。当用户通过点击某通知打开应用时，可以通过此方法获取该通知的详细信息。
+   */
+  getInitialNotification(): Promise<Record<string, any> | null>;
   /**
    * 初始化成功后，获取设备号。
    */
